@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXON — Luxury 3D Monochrome Car Vault &amp; Inspection Garage</title>
+  <meta name="description" content="AXON is an interactive 3D monochrome car collection and inspection garage guided by AXON-01, a procedural WebGL cyber-anime concierge." />
+  <meta name="theme-color" content="#050505" />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Zero-Build Pinned CDN Import Map for Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Atmospheric Studio Radial Glow + Inline Fractal Film Grain Overlay -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <svg class="film-grain" aria-hidden="true" width="100%" height="100%">
+    <filter id="axon-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#axon-noise)" />
+  </svg>
+
+  <!-- Custom Smooth Dual-Element Desktop Cursor -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Procedural 3D Stage -->
+  <div id="canvas-stage" class="canvas-stage" aria-label="Interactive 3D Garage Stage">
+    <canvas id="axon-canvas"></canvas>
+  </div>
+
+  <!-- Glassmorphic Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-link" aria-label="AXON Home">
+        <span class="brand-mark"></span>
+        <span class="brand-name">AXON</span>
+        <span class="badge-mono">GARAGE // V1</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link">Concierge</a>
+        <a href="#telemetry" class="nav-link">Telemetry</a>
+        <a href="#vault" class="nav-link">Car Vault</a>
+        <a href="policy.html" class="nav-link">Policy</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-stage-mode" class="btn-ghost action-btn" type="button" title="Toggle Hero 3D Subject">
+          <span class="mono-dot"></span>
+          <span id="stage-mode-label">MODE: AXON-01</span>
+        </button>
+        <button id="btn-replay-tour" class="btn-outline action-btn" type="button">
+          Replay Tour
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section section-observe" data-camera-section="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-item">
+          <div class="eyebrow-row">
+            <span class="badge-mono">WEBGL2 PROCEDURAL STUDIO</span>
+            <span class="badge-mono" id="entity-state-badge">CONCIERGE: AWAKENING</span>
+          </div>
+
+          <h1 class="hero-title">
+            AXON
+            <span class="hero-subtitle-line">MONOCHROME GARAGE</span>
+          </h1>
+
+          <p class="hero-description">
+            An obsidian 3D automotive vault housing an expanding fleet of hypercars, JDM icons,
+            track prototypes, and electric concepts—curated and guided in real time by
+            <strong>AXON-01</strong>, our procedural cyber-anime concierge.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#vault" class="btn-primary action-btn">
+              Explore Car Vault
+            </a>
+            <button id="btn-inspect-featured" class="btn-outline action-btn" type="button">
+              Inspect Featured 3D
+            </button>
+          </div>
+
+          <div class="interaction-hints">
+            <span class="hint-chip"><kbd>CLICK</kbd> Wave &amp; Hop</span>
+            <span class="hint-chip"><kbd>2× CLICK</kbd> 360° Reactor Flare</span>
+            <span class="hint-chip"><kbd>IDLE 11s</kbd> Standby Sleep</span>
+          </div>
+        </div>
+
+        <!-- Right column stays open so AXON-01 / Featured 3D Car shines clearly -->
+        <div class="hero-stage-spacer" aria-hidden="true">
+          <div class="stage-reticle">
+            <span class="reticle-corner tl"></span>
+            <span class="reticle-corner tr"></span>
+            <span class="reticle-corner bl"></span>
+            <span class="reticle-corner br"></span>
+            <span class="reticle-label">INTERACTIVE 3D SUBJECT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telemetry & Vault Metrics Section -->
+    <section id="telemetry" class="telemetry-section section-observe" data-camera-section="telemetry">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="badge-mono">01 // SYSTEM TELEMETRY</span>
+          <h2 class="section-title">Zero-Build Procedural Architecture</h2>
+        </div>
+
+        <div class="telemetry-grid">
+          <article class="telemetry-card reveal-item">
+            <span class="telemetry-label">VAULT CAPACITY</span>
+            <strong class="telemetry-value" id="metric-total-cars">--</strong>
+            <span class="telemetry-meta">Inspectable 3D Vehicles</span>
+          </article>
+
+          <article class="telemetry-card reveal-item">
+            <span class="telemetry-label">CATEGORIES</span>
+            <strong class="telemetry-value" id="metric-categories">--</strong>
+            <span class="telemetry-meta">Curated Vehicle Classes</span>
+          </article>
+
+          <article class="telemetry-card reveal-item">
+            <span class="telemetry-label">DETECTED PLATFORM</span>
+            <strong class="telemetry-value" id="metric-os">DETECTING</strong>
+            <span class="telemetry-meta">Telemetry Spec Companion</span>
+          </article>
+
+          <article class="telemetry-card reveal-item">
+            <span class="telemetry-label">AXON-01 CORE</span>
+            <strong class="telemetry-value" id="metric-core-status">ONLINE</strong>
+            <span class="telemetry-meta">100% Procedural Geometry</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Car Collection & Garage Vault Directory -->
+    <section id="vault" class="vault-section section-observe" data-camera-section="vault">
+      <div class="container">
+        <div class="vault-top-bar reveal-item">
+          <div>
+            <span class="badge-mono">02 // GARAGE COLLECTION</span>
+            <h2 class="section-title">Inspectable Vehicle Vault</h2>
+            <p class="section-lead">
+              Select any machine to launch the interactive 3D Turntable Inspector—orbit freely,
+              trigger aero/lift animations, toggle X-ray chassis view, and inspect telemetry hotspots.
+            </p>
+          </div>
+
+          <!-- Auto-Detected OS Switcher & Unit Toggle -->
+          <div class="vault-controls-meta">
+            <div class="os-switcher" role="group" aria-label="Platform Installer Switcher">
+              <span class="switcher-label">OS PACKAGE:</span>
+              <button type="button" class="os-btn action-btn" data-os="windows">WIN</button>
+              <button type="button" class="os-btn action-btn" data-os="macos">MAC</button>
+              <button type="button" class="os-btn action-btn" data-os="linux">LINUX</button>
+            </div>
+            <button id="btn-unit-toggle" type="button" class="btn-ghost action-btn">
+              UNITS: <span id="unit-label">METRIC (KM/H)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Dynamic Category Filters -->
+        <div class="directory-toolbar reveal-item">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="vault-search"
+              type="search"
+              placeholder="Search model, chassis, drivetrain, year, or tag..."
+              autocomplete="off"
+              aria-label="Search vehicles in garage"
+            />
+          </div>
+
+          <div id="category-filters" class="category-filters" role="tablist" aria-label="Vehicle Categories">
+            <!-- Dynamically populated from data/cars.json -->
+          </div>
+        </div>
+
+        <!-- Results Status -->
+        <div class="results-bar reveal-item">
+          <span id="results-count" class="badge-mono">LOADING GARAGE MANIFEST...</span>
+        </div>
+
+        <!-- Dynamic Car Grid -->
+        <div id="cars-grid" class="cars-grid">
+          <!-- Dynamically populated from data/cars.json -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive 3D Car Inspection HUD Overlay -->
+  <aside id="inspector-modal" class="inspector-modal" aria-hidden="true" role="dialog" aria-labelledby="inspector-car-name">
+    <div class="inspector-shell">
+      <!-- Top Bar -->
+      <div class="inspector-header">
+        <div class="inspector-title-group">
+          <span id="inspector-category" class="badge-mono">CLASS</span>
+          <h2 id="inspector-car-name">VEHICLE MODEL</h2>
+          <span id="inspector-year-chassis" class="inspector-sub">YEAR // CHASSIS</span>
+        </div>
+
+        <div class="inspector-nav-actions">
+          <button id="btn-prev-car" class="btn-outline action-btn" type="button">← Prev</button>
+          <button id="btn-next-car" class="btn-outline action-btn" type="button">Next →</button>
+          <button id="btn-close-inspector" class="btn-primary action-btn" type="button">Exit Bay ✕</button>
+        </div>
+      </div>
+
+      <!-- Center Transparent Viewport so 3D Car on Canvas Shows Through + Interactive Hotspots -->
+      <div class="inspector-viewport-space">
+        <div class="viewport-drag-hint badge-mono">
+          DRAG TO ORBIT 360° · SCROLL TO ZOOM
+        </div>
+
+        <!-- Interactive Inspection Hotspots -->
+        <div class="hotspot-dock">
+          <button type="button" class="hotspot-btn action-btn active" data-hotspot="overview">01 Overview</button>
+          <button type="button" class="hotspot-btn action-btn" data-hotspot="engine">02 Powertrain</button>
+          <button type="button" class="hotspot-btn action-btn" data-hotspot="aero">03 Aero &amp; Wing</button>
+          <button type="button" class="hotspot-btn action-btn" data-hotspot="wheels">04 Wheels &amp; Brakes</button>
+        </div>
+      </div>
+
+      <!-- Bottom Control & Telemetry Panel -->
+      <div class="inspector-footer-grid">
+        <div class="inspector-animations">
+          <span class="panel-label">GARAGE ANIMATIONS</span>
+          <div class="toggle-row">
+            <button id="toggle-turntable" type="button" class="toggle-chip active action-btn">Turntable Spin</button>
+            <button id="toggle-wheels" type="button" class="toggle-chip active action-btn">Drive Wheels</button>
+            <button id="toggle-lift" type="button" class="toggle-chip action-btn">Inspection Lift</button>
+            <button id="toggle-xray" type="button" class="toggle-chip action-btn">X-Ray Core</button>
+          </div>
+          <p id="hotspot-readout" class="hotspot-readout">
+            Select a hotspot or drag directly across the 3D bay to inspect chassis geometry.
+          </p>
+        </div>
+
+        <div class="inspector-specs">
+          <span class="panel-label">LIVE TELEMETRY</span>
+          <div class="spec-pills" id="inspector-spec-pills">
+            <!-- Filled dynamically -->
+          </div>
+          <div class="inspector-cta-row">
+            <a id="inspector-repo-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline action-btn">
+              Creator / Spec Repo ↗
+            </a>
+            <a id="inspector-download-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary action-btn">
+              Download Spec Bundle
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Minimalist First-Visit Guided Tour HUD Card -->
+  <aside id="tour-hud" class="tour-hud" aria-hidden="true" role="dialog" aria-label="AXON Guided Tour">
+    <div class="tour-header">
+      <span class="badge-mono">AXON-01 // WELCOME BRIEFING</span>
+      <button id="btn-skip-tour" class="tour-close" type="button" aria-label="Skip Guided Tour">✕</button>
+    </div>
+    <p id="tour-step-text" class="tour-text">
+      Hello, Driver. I am <strong>AXON-01</strong>. Move your pointer and my optics follow you—click me for a greeting or double-click for a 360° reactor flare.
+    </p>
+    <div class="tour-footer">
+      <span id="tour-step-counter" class="badge-mono">01 / 03</span>
+      <div class="tour-actions">
+        <button id="btn-tour-skip" class="btn-ghost" type="button">Skip</button>
+        <button id="btn-tour-next" class="btn-primary" type="button">Next →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">AXON</span>
+        <span class="footer-note">Zero-Build 3D Monochrome Car Garage &amp; Procedural WebGL Showcase.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Concierge</a>
+        <a href="#vault">Car Vault</a>
+        <a href="policy.html">Terms &amp; Policy</a>
+        <button id="btn-footer-tour" class="footer-btn" type="button">Replay Tour</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lazy-bootstrapped Module Entrypoint -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

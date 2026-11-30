@@ -1,0 +1,555 @@
+{
+  "vaultVersion": "1.0.0",
+  "lastUpdated": "2026-11-30",
+  "companionApp": {
+    "name": "AXON Telemetry Dossier",
+    "version": "1.4.0",
+    "artifacts": {
+      "windows": "AXON-Telemetry-Setup-1.4.0.exe",
+      "macos": "AXON-Telemetry-1.4.0-universal.dmg",
+      "linux": "AXON-Telemetry-1.4.0-x86_64.AppImage"
+    }
+  },
+  "cars": [
+    {
+      "id": "axon-valkyrie-amr",
+      "name": "Valkyrie AMR Pro",
+      "maker": "Aston Martin",
+      "year": 2024,
+      "category": "Hypercars",
+      "chassisCode": "AM-RB 001",
+      "drivetrain": "RWD · 6.5L NA V12",
+      "summary": "Track-unrestricted naturally aspirated V12 hypercar engineered around extreme Venturi underfloor aerodynamics.",
+      "metrics": {
+        "powerKw": 746,
+        "powerHp": 1000,
+        "topSpeedKmh": 362,
+        "topSpeedMph": 225,
+        "zeroToHundred": "2.5s",
+        "weightKg": 1030
+      },
+      "procedural3D": {
+        "bodyStyle": "hypercar",
+        "length": 4.9,
+        "width": 2.05,
+        "height": 0.92,
+        "wing": "swan",
+        "wheelSpokes": 10,
+        "rideHeight": 0.14,
+        "coreGlow": 1.0
+      },
+      "hotspots": {
+        "overview": "Carbon-fiber monocoque tub with teardrop cockpit canopy and full-length Venturi ground-effect tunnels.",
+        "engine": "Cosworth 6.5L naturally aspirated 65° V12 screaming to 11,000 RPM without hybrid battery mass.",
+        "aero": "Dual-element swan-neck rear wing and active front splitter generating over 1,100 kg of peak downforce.",
+        "wheels": "Center-lock forged magnesium wheels with aero-disc covers and carbon-ceramic 6-piston calipers."
+      },
+      "repoUrl": "https://github.com/topics/automotive-telemetry",
+      "tags": ["V12", "Track", "Carbon", "Naturally Aspirated"]
+    },
+    {
+      "id": "porsche-911-gt3-rs",
+      "name": "911 GT3 RS Weissach",
+      "maker": "Porsche",
+      "year": 2025,
+      "category": "Track Prototypes",
+      "chassisCode": "992.1 GT3-RS",
+      "drivetrain": "RWD · 4.0L Flat-6",
+      "summary": "Motorsport-derived DRS aero weapon featuring a single central radiator layout and active track-tuned wing blades.",
+      "metrics": {
+        "powerKw": 386,
+        "powerHp": 518,
+        "topSpeedKmh": 296,
+        "topSpeedMph": 184,
+        "zeroToHundred": "3.2s",
+        "weightKg": 1450
+      },
+      "procedural3D": {
+        "bodyStyle": "track",
+        "length": 4.57,
+        "width": 1.9,
+        "height": 1.18,
+        "wing": "gt-swan",
+        "wheelSpokes": 10,
+        "rideHeight": 0.16,
+        "coreGlow": 0.85
+      },
+      "hotspots": {
+        "overview": "CFRP doors, hood, and roof paired with louvered front fenders that evacuate high-pressure wheel-arch air.",
+        "engine": "High-revving 4.0L flat-six mounted at the rear axle with individual throttle bodies and titanium exhaust.",
+        "aero": "Hydraulically actuated DRS rear wing towering above the roofline delivering 860 kg of downforce at 285 km/h.",
+        "wheels": "20/21-inch forged lightweight aluminum center-lock wheels wrapped in track-compound semi-slick rubber."
+      },
+      "repoUrl": "https://github.com/topics/motorsport-telemetry",
+      "tags": ["Flat-6", "DRS", "Weissach", "Nurburgring"]
+    },
+    {
+      "id": "nissan-skyline-r34-z-tune",
+      "name": "Skyline GT-R Nismo Z-Tune",
+      "maker": "Nissan / Nismo",
+      "year": 2005,
+      "category": "JDM Legends",
+      "chassisCode": "BNR34-Z2",
+      "drivetrain": "ATTESA AWD · 2.8L Twin-Turbo I6",
+      "summary": "Hand-built 20-unit Nismo swan song powered by the reinforced RB26DETT-Z2 racing inline-six.",
+      "metrics": {
+        "powerKw": 368,
+        "powerHp": 493,
+        "topSpeedKmh": 327,
+        "topSpeedMph": 203,
+        "zeroToHundred": "3.8s",
+        "weightKg": 1600
+      },
+      "procedural3D": {
+        "bodyStyle": "jdm",
+        "length": 4.6,
+        "width": 1.82,
+        "height": 1.28,
+        "wing": "box",
+        "wheelSpokes": 5,
+        "rideHeight": 0.18,
+        "coreGlow": 0.9
+      },
+      "hotspots": {
+        "overview": "Seam-welded BNR34 monocoque reinforced with carbon-fiber strut towers and flared front blister fenders.",
+        "engine": "2.8L stroked RB28DETT twin IHI ball-bearing turbo inline-six hand-assembled to GT500 tolerances.",
+        "aero": "Vented carbon hood, dry-carbon front splitter, and dual-plane adjustable rear wing.",
+        "wheels": "Iconic 5-spoke Nismo LMGT4 forged alloys housing gold Brembo monoblock brake calipers."
+      },
+      "repoUrl": "https://github.com/topics/obd2",
+      "tags": ["RB26", "AWD", "JDM", "Twin-Turbo"]
+    },
+    {
+      "id": "koenigsegg-jesko-absolut",
+      "name": "Jesko Absolut",
+      "maker": "Koenigsegg",
+      "year": 2025,
+      "category": "Hypercars",
+      "chassisCode": "KG-JA-09",
+      "drivetrain": "RWD · 5.0L Twin-Turbo V8",
+      "summary": "Low-drag Vmax land-missile sculpted with twin dorsal stabilizers and a 9-speed Light Speed Transmission.",
+      "metrics": {
+        "powerKw": 1177,
+        "powerHp": 1600,
+        "topSpeedKmh": 500,
+        "topSpeedMph": 310,
+        "zeroToHundred": "2.5s",
+        "weightKg": 1390
+      },
+      "procedural3D": {
+        "bodyStyle": "hypercar",
+        "length": 4.85,
+        "width": 2.03,
+        "height": 1.02,
+        "wing": "twin-fin",
+        "wheelSpokes": 7,
+        "rideHeight": 0.15,
+        "coreGlow": 1.1
+      },
+      "hotspots": {
+        "overview": "0.278 Cd ultra-slippery carbon body elongated by 85 mm at the tail for high-speed directional stability.",
+        "engine": "Flat-plane crank 5.0L twin-turbo V8 on E85 coupled to the clutch-less 9-speed Light Speed Transmission.",
+        "aero": "Rear wing removed in favor of twin fighter-jet vertical fins to minimize drag past 450 km/h.",
+        "wheels": "Aircore hollow carbon-fiber wheels with turbine blades that extract brake heat at speed."
+      },
+      "repoUrl": "https://github.com/topics/aerodynamics",
+      "tags": ["1600HP", "Vmax", "Carbon", "V8"]
+    },
+    {
+      "id": "rimac-nevera-r",
+      "name": "Nevera R",
+      "maker": "Rimac Automobili",
+      "year": 2026,
+      "category": "Electric Concepts",
+      "chassisCode": "RM-NV-R2",
+      "drivetrain": "Quad-Motor AWD · 108 kWh",
+      "summary": "2,107-horsepower corner-carving electric hypercar equipped with next-gen R-AWTV torque vectoring.",
+      "metrics": {
+        "powerKw": 1571,
+        "powerHp": 2107,
+        "topSpeedKmh": 412,
+        "topSpeedMph": 256,
+        "zeroToHundred": "1.74s",
+        "weightKg": 2277
+      },
+      "procedural3D": {
+        "bodyStyle": "ev",
+        "length": 4.75,
+        "width": 1.99,
+        "height": 1.12,
+        "wing": "swan",
+        "wheelSpokes": 8,
+        "rideHeight": 0.15,
+        "coreGlow": 1.2
+      },
+      "hotspots": {
+        "overview": "Structural H-shaped 108 kWh battery pack integrated directly into the carbon monocoque for razor-sharp rigidity.",
+        "engine": "Four independent permanent-magnet surface motors sampling wheel slip 100 times per second.",
+        "aero": "Fixed carbon rear wing and aggressive front diffuser increasing overall downforce by 15%.",
+        "wheels": "Staggered 20/21-inch forged rims with evo2 carbon-ceramic matrices and regenerative braking."
+      },
+      "repoUrl": "https://github.com/topics/electric-vehicle",
+      "tags": ["EV", "Quad-Motor", "2107HP", "Torque-Vectoring"]
+    },
+    {
+      "id": "mazda-rx7-fd-spirit-r",
+      "name": "RX-7 Spirit R Type A",
+      "maker": "Mazda",
+      "year": 2002,
+      "category": "JDM Legends",
+      "chassisCode": "FD3S-SR",
+      "drivetrain": "RWD · 1.3L Sequential Rotary",
+      "summary": "Featherweight twin-rotor icon achieving near-perfect 50:50 balance and timeless minimalist curves.",
+      "metrics": {
+        "powerKw": 206,
+        "powerHp": 276,
+        "topSpeedKmh": 256,
+        "topSpeedMph": 159,
+        "zeroToHundred": "4.9s",
+        "weightKg": 1270
+      },
+      "procedural3D": {
+        "bodyStyle": "jdm",
+        "length": 4.28,
+        "width": 1.76,
+        "height": 1.16,
+        "wing": "lip",
+        "wheelSpokes": 10,
+        "rideHeight": 0.16,
+        "coreGlow": 0.8
+      },
+      "hotspots": {
+        "overview": "Compact front-midship FD3S chassis with double-bubble roof and low-drag sculpted aluminum fenders.",
+        "engine": "13B-REW twin-rotor sequential twin-turbo Wankel rotary mounted completely behind the front axle line.",
+        "aero": "Adjustable rear deck spoiler and smooth underbody tray keeping high-speed lift neutral.",
+        "wheels": "17-inch BBS cross-mesh forged alloys paired with cross-drilled Spirit R ventilated discs."
+      },
+      "repoUrl": "https://github.com/topics/rotary",
+      "tags": ["Rotary", "13B", "FD3S", "Lightweight"]
+    },
+    {
+      "id": "mclaren-f1-lm",
+      "name": "F1 LM Papaya Spec",
+      "maker": "McLaren",
+      "year": 1995,
+      "category": "Classic Icons",
+      "chassisCode": "XP1-LM",
+      "drivetrain": "RWD · 6.1L NA V12",
+      "summary": "Central-seat analog masterpiece celebrating the 1995 Le Mans victory with a gold-lined engine bay.",
+      "metrics": {
+        "powerKw": 500,
+        "powerHp": 671,
+        "topSpeedKmh": 362,
+        "topSpeedMph": 225,
+        "zeroToHundred": "3.0s",
+        "weightKg": 1062
+      },
+      "procedural3D": {
+        "bodyStyle": "classic",
+        "length": 4.29,
+        "width": 1.82,
+        "height": 1.1,
+        "wing": "gt-swan",
+        "wheelSpokes": 5,
+        "rideHeight": 0.16,
+        "coreGlow": 0.95
+      },
+      "hotspots": {
+        "overview": "World's first production carbon-fiber monocoque road car with central driver position flanked by two passenger seats.",
+        "engine": "BMW S70/2 6.1L dry-sump V12 shielded in 24-karat gold foil heat reflection inside the bay.",
+        "aero": "GTR-spec high-downforce rear wing and fan-assisted ground-effect suction diffusers.",
+        "wheels": "18-inch 5-spoke magnesium OZ Racing wheels shedding unsprung mass at every corner."
+      },
+      "repoUrl": "https://github.com/topics/vehicle-dynamics",
+      "tags": ["Analog", "V12", "3-Seater", "Le Mans"]
+    },
+    {
+      "id": "pagani-utopia-coupe",
+      "name": "Utopia Carbon Monolith",
+      "maker": "Pagani",
+      "year": 2025,
+      "category": "Hypercars",
+      "chassisCode": "C10-UTP",
+      "drivetrain": "RWD · 6.0L Twin-Turbo V12",
+      "summary": "Carbo-Titanium HP62 G2 hypercar blending horological mechanical gauges with an open-gate 7-speed manual.",
+      "metrics": {
+        "powerKw": 635,
+        "powerHp": 852,
+        "topSpeedKmh": 350,
+        "topSpeedMph": 217,
+        "zeroToHundred": "2.8s",
+        "weightKg": 1280
+      },
+      "procedural3D": {
+        "bodyStyle": "hypercar",
+        "length": 4.67,
+        "width": 2.06,
+        "height": 1.14,
+        "wing": "active",
+        "wheelSpokes": 7,
+        "rideHeight": 0.15,
+        "coreGlow": 0.9
+      },
+      "hotspots": {
+        "overview": "Carbo-Triax HP62 chassis delivering 38% greater torsional stiffness with machined billet titanium fasteners.",
+        "engine": "Bespoke AMG 6.0L twin-turbo V12 breathing through quad ceramic-coated titanium exhaust outlets.",
+        "aero": "Split rear active flaps integrated seamlessly into the sculpted rear deck without oversized struts.",
+        "wheels": "APP forged monolithic alloys featuring carbon-fiber turbine extractors."
+      },
+      "repoUrl": "https://github.com/topics/cad",
+      "tags": ["Manual", "V12", "Carbo-Titanium", "Artisanal"]
+    },
+    {
+      "id": "honda-nsx-r-na2",
+      "name": "NSX-R (NA2)",
+      "maker": "Honda",
+      "year": 2002,
+      "category": "JDM Legends",
+      "chassisCode": "NA2-R",
+      "drivetrain": "MR · 3.2L VTEC V6",
+      "summary": "Razor-sharp aluminum mid-engine purist machine hand-balanced by Honda's racing engineers.",
+      "metrics": {
+        "powerKw": 216,
+        "powerHp": 290,
+        "topSpeedKmh": 270,
+        "topSpeedMph": 168,
+        "zeroToHundred": "4.4s",
+        "weightKg": 1270
+      },
+      "procedural3D": {
+        "bodyStyle": "jdm",
+        "length": 4.43,
+        "width": 1.81,
+        "height": 1.15,
+        "wing": "box",
+        "wheelSpokes": 7,
+        "rideHeight": 0.15,
+        "coreGlow": 0.85
+      },
+      "hotspots": {
+        "overview": "All-aluminum monocoque stripped of sound deadening and fitted with a thin rear glass divider.",
+        "engine": "Blueprinted C32B 3.2L DOHC VTEC V6 with hand-weighed pistons and balanced crankshaft assembly.",
+        "aero": "Vented carbon hood duct and flat underfloor generating genuine front-axle downforce.",
+        "wheels": "Championship White BBS forged 17-inch wheels and stiffened mono-tube track dampers."
+      },
+      "repoUrl": "https://github.com/topics/can-bus",
+      "tags": ["VTEC", "Mid-Engine", "Aluminum", "Purist"]
+    },
+    {
+      "id": "lamborghini-revuelto-sv",
+      "name": "Revuelto Monolith",
+      "maker": "Lamborghini",
+      "year": 2025,
+      "category": "Hypercars",
+      "chassisCode": "LB744",
+      "drivetrain": "Tri-Motor PHEV AWD · 6.5L V12",
+      "summary": "Stealth-fighter angular carbon chassis uniting a 9,500-RPM V12 with dual front axial-flux e-motors.",
+      "metrics": {
+        "powerKw": 747,
+        "powerHp": 1001,
+        "topSpeedKmh": 350,
+        "topSpeedMph": 217,
+        "zeroToHundred": "2.5s",
+        "weightKg": 1772
+      },
+      "procedural3D": {
+        "bodyStyle": "hypercar",
+        "length": 4.94,
+        "width": 2.03,
+        "height": 1.14,
+        "wing": "active",
+        "wheelSpokes": 5,
+        "rideHeight": 0.15,
+        "coreGlow": 1.05
+      },
+      "hotspots": {
+        "overview": "Monofuselage forged-composite front structure offering 25% higher stiffness over the Aventador tub.",
+        "engine": "Exposed 6.5L L545 V12 paired with an 8-speed transverse dual-clutch gearbox behind the engine.",
+        "aero": "Y-shaped air channels feeding the active 3-position rear wing and hexagonal high-mount exhausts.",
+        "wheels": "10-piston front carbon-ceramic brakes tucked behind staggered 21/22-inch forged rims."
+      },
+      "repoUrl": "https://github.com/topics/threejs",
+      "tags": ["V12", "Hybrid", "Monofuselage", "AWD"]
+    },
+    {
+      "id": "mercedes-amg-one",
+      "name": "AMG ONE",
+      "maker": "Mercedes-AMG",
+      "year": 2024,
+      "category": "Track Prototypes",
+      "chassisCode": "C298-F1",
+      "drivetrain": "E-Performance AWD · 1.6L F1 V6",
+      "summary": "Formula 1 MGU-H/MGU-K hybrid powertrain packaged inside an active-louvered carbon road chassis.",
+      "metrics": {
+        "powerKw": 782,
+        "powerHp": 1049,
+        "topSpeedKmh": 352,
+        "topSpeedMph": 219,
+        "zeroToHundred": "2.9s",
+        "weightKg": 1695
+      },
+      "procedural3D": {
+        "bodyStyle": "track",
+        "length": 4.75,
+        "width": 2.01,
+        "height": 1.18,
+        "wing": "twin-fin",
+        "wheelSpokes": 9,
+        "rideHeight": 0.14,
+        "coreGlow": 1.15
+      },
+      "hotspots": {
+        "overview": "Le Mans-style dorsal shark fin stabilizing yaw paired with hydraulically actuated front wheel louvers.",
+        "engine": "1.6L V6 turbo spinning to 11,000 RPM aided by four electric motors including an 80,000 RPM e-turbo.",
+        "aero": "Race mode lowers ride height by 37 mm and deploys twin-stage rear wing flaps.",
+        "wheels": "Forged magnesium 9-spoke wheels fitted with directional carbon aero blades."
+      },
+      "repoUrl": "https://github.com/topics/formula-1",
+      "tags": ["F1-Engine", "MGU-H", "Active-Aero", "Hybrid"]
+    },
+    {
+      "id": "porsche-mission-x",
+      "name": "Mission X Concept",
+      "maker": "Porsche",
+      "year": 2026,
+      "category": "Electric Concepts",
+      "chassisCode": "MX-900V",
+      "drivetrain": "900V Dual-Axle EV",
+      "summary": "900-volt electric hypercar blueprint targeting a 1:1 power-to-weight ratio and rapid Le Mans-style aero.",
+      "metrics": {
+        "powerKw": 1100,
+        "powerHp": 1475,
+        "topSpeedKmh": 380,
+        "topSpeedMph": 236,
+        "zeroToHundred": "1.9s",
+        "weightKg": 1480
+      },
+      "procedural3D": {
+        "bodyStyle": "ev",
+        "length": 4.5,
+        "width": 2.0,
+        "height": 1.16,
+        "wing": "active",
+        "wheelSpokes": 6,
+        "rideHeight": 0.14,
+        "coreGlow": 1.15
+      },
+      "hotspots": {
+        "overview": "Le Mans-style forward-hinged glass exoskeleton dome enclosing a driver-centric carbon cockpit.",
+        "engine": "900-volt high-density central-core battery placed behind the seats to mimic mid-engine inertia.",
+        "aero": "Clean side flanks sculpted with invisible Venturi channels exceeding GT3 RS downforce figures.",
+        "wheels": "Staggered 20/21-inch rims featuring translucent rear turbine aero-fins for brake cooling."
+      },
+      "repoUrl": "https://github.com/topics/ev-charging",
+      "tags": ["900V", "Concept", "1:1 Ratio", "Glass Dome"]
+    },
+    {
+      "id": "ferrari-f40-lm",
+      "name": "F40 LM Competizione",
+      "maker": "Ferrari",
+      "year": 1990,
+      "category": "Classic Icons",
+      "chassisCode": "TIPO-F120B",
+      "drivetrain": "RWD · 2.9L Twin-Turbo V8",
+      "summary": "Raw Kevlar-carbon wedge pushing 720 horsepower through an unassisted 5-speed dog-leg manual.",
+      "metrics": {
+        "powerKw": 530,
+        "powerHp": 710,
+        "topSpeedKmh": 367,
+        "topSpeedMph": 228,
+        "zeroToHundred": "3.1s",
+        "weightKg": 1050
+      },
+      "procedural3D": {
+        "bodyStyle": "classic",
+        "length": 4.36,
+        "width": 1.98,
+        "height": 1.1,
+        "wing": "box",
+        "wheelSpokes": 5,
+        "rideHeight": 0.14,
+        "coreGlow": 0.95
+      },
+      "hotspots": {
+        "overview": "Tubular steel spaceframe bonded with Kevlar and carbon panels—thin enough to show weave through paint.",
+        "engine": "2.9L Tipo F120B twin-IHI turbo V8 running 2.6 bar of boost and dumping flames via triple pipes.",
+        "aero": "Fixed Lexan headlamp fairings, deep front chin spoiler, and towering NACA-ducted rear wing.",
+        "wheels": "Center-lock Speedline 5-star magnesium wheels clamped by massive Brembo endurance discs."
+      },
+      "repoUrl": "https://github.com/topics/classic-cars",
+      "tags": ["Twin-Turbo", "Kevlar", "Manual", "90s Icon"]
+    },
+    {
+      "id": "lotus-evija-x",
+      "name": "Evija X Track Spec",
+      "maker": "Lotus",
+      "year": 2025,
+      "category": "Electric Concepts",
+      "chassisCode": "TYPE-130X",
+      "drivetrain": "Quad-Motor EV AWD",
+      "summary": "Porous-body electric track prototype channeling airflow directly through dual rear Venturi tunnels.",
+      "metrics": {
+        "powerKw": 1480,
+        "powerHp": 1984,
+        "topSpeedKmh": 350,
+        "topSpeedMph": 217,
+        "zeroToHundred": "2.1s",
+        "weightKg": 1680
+      },
+      "procedural3D": {
+        "bodyStyle": "ev",
+        "length": 4.46,
+        "width": 2.0,
+        "height": 1.1,
+        "wing": "gt-swan",
+        "wheelSpokes": 6,
+        "rideHeight": 0.12,
+        "coreGlow": 1.25
+      },
+      "hotspots": {
+        "overview": "Ultra-light single-piece carbon monocoque with hollowed rear quarter panels acting as air tunnels.",
+        "engine": "Four compact electric drive units fed by a mid-mounted 2,000 kW peak-output battery pack.",
+        "aero": "Formula-inspired full-width carbon splitter and dual-plane rear wing built for sub-6:30 Nordschleife runs.",
+        "wheels": "Forged magnesium center-locks shrouded in Pirelli P Zero slick tires."
+      },
+      "repoUrl": "https://github.com/topics/webgl",
+      "tags": ["Porous Aero", "EV", "Track Record", "Venturi"]
+    },
+    {
+      "id": "gordon-murray-t50s",
+      "name": "T.50s Niki Lauda",
+      "maker": "Gordon Murray Automotive",
+      "year": 2024,
+      "category": "Track Prototypes",
+      "chassisCode": "GMA-T50S",
+      "drivetrain": "RWD · 3.9L NA V12 + Fan",
+      "summary": "852 kg featherweight track jewel pairing a 12,100-RPM V12 with a rear 400mm ground-effect suction fan.",
+      "metrics": {
+        "powerKw": 541,
+        "powerHp": 725,
+        "topSpeedKmh": 335,
+        "topSpeedMph": 208,
+        "zeroToHundred": "2.6s",
+        "weightKg": 852
+      },
+      "procedural3D": {
+        "bodyStyle": "track",
+        "length": 4.35,
+        "width": 1.85,
+        "height": 1.12,
+        "wing": "twin-fin",
+        "wheelSpokes": 10,
+        "rideHeight": 0.13,
+        "coreGlow": 1.05
+      },
+      "hotspots": {
+        "overview": "Sub-900 kg track chassis with central driver cockpit and zero excess electronic driver aids.",
+        "engine": "3.9L Cosworth GMA V12 revving to 12,100 RPM in 0.3 seconds—the fastest-revving road-derived engine built.",
+        "aero": "400mm rear fan spinning at 7,000 RPM works with delta wing to create 1,200 kg of downforce.",
+        "wheels": "18-inch forged magnesium center-locks reducing rotational inertia to pure racing levels."
+      },
+      "repoUrl": "https://github.com/topics/simulation",
+      "tags": ["12100RPM", "852kg", "Ground-Effect Fan", "V12"]
+    }
+  ]
+}

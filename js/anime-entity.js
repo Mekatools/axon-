@@ -12,7 +12,7 @@ function damp(current, target, lambda, dt) {
 
 export function createAnimeConcierge() {
   const group = new THREE.Group();
-  group.name = 'AXON_01_Concierge';
+  group.name = 'AXON_01_Kitsune_Concierge';
 
   const root = new THREE.Group();
   group.add(root);
@@ -28,10 +28,11 @@ export function createAnimeConcierge() {
   // =========================================================================
   const porcelainMat = new THREE.MeshPhysicalMaterial({
     color: 0xf4f4f7,
-    roughness: 0.28,
-    metalness: 0.05,
-    clearcoat: 0.55,
-    clearcoatRoughness: 0.2
+    roughness: 0.24,
+    metalness: 0.06,
+    clearcoat: 0.7,
+    clearcoatRoughness: 0.16,
+    side: THREE.DoubleSide
   });
 
   const obsidianArmorMat = new THREE.MeshPhysicalMaterial({
@@ -67,7 +68,7 @@ export function createAnimeConcierge() {
   const opticalGlowMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     emissive: 0xffffff,
-    emissiveIntensity: 1.75,
+    emissiveIntensity: 1.85,
     roughness: 0.1
   });
 
@@ -81,7 +82,7 @@ export function createAnimeConcierge() {
   const eyeIrisMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     emissive: 0xffffff,
-    emissiveIntensity: 1.6,
+    emissiveIntensity: 2.0,
     roughness: 0.08
   });
 
@@ -101,15 +102,15 @@ export function createAnimeConcierge() {
   torsoPivot.position.set(0, 1.0, 0);
   bodyPivot.add(torsoPivot);
 
-  // Tapered Matte Waist (strictly recessed inside belt & bodice)
+  // Tapered Matte Waist
   const waistMesh = registerHit(new THREE.Mesh(
-    new THREE.CylinderGeometry(0.115, 0.105, 0.22, 24),
+    new THREE.CylinderGeometry(0.112, 0.102, 0.22, 24),
     matteSuitMat
   ));
   waistMesh.position.y = 0.08;
   torsoPivot.add(waistMesh);
 
-  // Silver Belt Ring Seam Cover (Prevents any overlap/Z-fighting)
+  // Silver Belt Ring Seam Cover
   const beltRing = new THREE.Mesh(
     new THREE.TorusGeometry(0.118, 0.015, 12, 32),
     silverTrimMat
@@ -152,9 +153,8 @@ export function createAnimeConcierge() {
   reactorCore.position.set(0, 0.30, 0.134);
   torsoPivot.add(reactorCore);
 
-  // Cyber Aero-Skirt (Cleanly below belt ring)
+  // Cyber Aero-Skirt
   const skirtGroup = new THREE.Group();
-  skirtGroup.position.set(0, 0.0, 0);
   torsoPivot.add(skirtGroup);
 
   const skirtMat = obsidianArmorMat.clone();
@@ -181,7 +181,7 @@ export function createAnimeConcierge() {
   function buildLeg(side) {
     const legPivot = new THREE.Group();
     legPivot.position.set(side * 0.095, 0.92, 0);
-    legPivot.rotation.z = side * 0.025; // Natural subtle A-stance
+    legPivot.rotation.z = side * 0.025;
     bodyPivot.add(legPivot);
 
     const thigh = registerHit(new THREE.Mesh(
@@ -220,7 +220,7 @@ export function createAnimeConcierge() {
   const rightLegPivot = buildLeg(1);
 
   // =========================================================================
-  // Articulated Arms (Positive Z on +X side swings OUTWARD & UPWARD!)
+  // Articulated Arms (Outward & Upward Wave)
   // =========================================================================
   function buildArm(side) {
     const shoulderPivot = new THREE.Group();
@@ -274,14 +274,13 @@ export function createAnimeConcierge() {
   const leftArm = buildArm(-1);
   const rightArm = buildArm(1);
 
-  // Natural relaxed outward posture (+Z on +X right arm, -Z on -X left arm)
   leftArm.shoulderPivot.rotation.z = -0.22;
   rightArm.shoulderPivot.rotation.z = 0.22;
   leftArm.elbowPivot.rotation.x = -0.22;
   rightArm.elbowPivot.rotation.x = -0.22;
 
   // =========================================================================
-  // Neck, Anime Head, Expressive Eyes & Cleanly Framed Hair
+  // Head + Japanese Cyber-Kitsune Fox Mask + Sculpted Hair
   // =========================================================================
   const neck = new THREE.Mesh(
     new THREE.CylinderGeometry(0.042, 0.052, 0.11, 18),
@@ -294,205 +293,183 @@ export function createAnimeConcierge() {
   headPivot.position.set(0, 0.52, 0.01);
   torsoPivot.add(headPivot);
 
-  // Soft Porcelain Anime Face
+  // Inner Obsidian Head Core (Clean dark base behind the mask)
   const headBase = registerHit(new THREE.Mesh(
-    new THREE.SphereGeometry(0.205, 36, 36),
-    porcelainMat
+    new THREE.SphereGeometry(0.195, 32, 32),
+    obsidianArmorMat
   ));
-  headBase.scale.set(0.94, 1.02, 0.90);
+  headBase.scale.set(0.94, 1.0, 0.90);
   headBase.position.y = 0.18;
   headPivot.add(headBase);
 
-  // Subtle Anime Smile Curve
-  const mouth = new THREE.Mesh(
-    new THREE.TorusGeometry(0.022, 0.0035, 8, 16, Math.PI * 0.75),
-    darkEyeMat
-  );
-  mouth.position.set(0, 0.088, 0.174);
-  mouth.rotation.z = Math.PI * 1.125;
-  headPivot.add(mouth);
+  // =========================================================================
+  // Japanese Kitsune Fox Mask Group
+  // =========================================================================
+  const maskGroup = new THREE.Group();
+  maskGroup.position.set(0, 0.18, 0.02);
+  headPivot.add(maskGroup);
 
-  // Silver Cheek Accent Marks
+  // Curved Porcelain Mask Faceplate (Strictly +Z front arc!)
+  const maskPlate = registerHit(new THREE.Mesh(
+    new THREE.SphereGeometry(0.212, 32, 24, Math.PI * 0.22, Math.PI * 0.56, Math.PI * 0.2, Math.PI * 0.58),
+    porcelainMat
+  ));
+  maskPlate.scale.set(0.96, 1.02, 0.95);
+  maskGroup.add(maskPlate);
+
+  // Sculpted Fox Muzzle / Snout
+  const foxSnout = registerHit(new THREE.Mesh(
+    new THREE.ConeGeometry(0.072, 0.135, 4),
+    porcelainMat
+  ));
+  foxSnout.rotation.x = Math.PI * 0.55;
+  foxSnout.rotation.y = Math.PI / 4;
+  foxSnout.scale.set(1.0, 1.0, 0.72);
+  foxSnout.position.set(0, -0.055, 0.205);
+  maskGroup.add(foxSnout);
+
+  // Dark Obsidian Fox Nose Tip
+  const foxNose = new THREE.Mesh(
+    new THREE.SphereGeometry(0.016, 12, 12),
+    obsidianArmorMat
+  );
+  foxNose.scale.set(1.15, 0.85, 0.9);
+  foxNose.position.set(0, -0.068, 0.27);
+  maskGroup.add(foxNose);
+
+  // Pointed Japanese Kitsune Mask Ears
   [-1, 1].forEach((side) => {
-    const cheekMark = new THREE.Mesh(
-      new RoundedBoxGeometry(0.024, 0.005, 0.005, 2, 0.002),
-      silverTrimMat
+    const earShell = registerHit(new THREE.Mesh(
+      new THREE.ConeGeometry(0.056, 0.155, 4),
+      porcelainMat
+    ));
+    earShell.position.set(side * 0.125, 0.195, 0.11);
+    earShell.rotation.z = side * -0.26;
+    earShell.rotation.x = 0.18;
+    earShell.rotation.y = Math.PI / 4;
+    earShell.scale.set(0.92, 1.0, 0.55);
+    maskGroup.add(earShell);
+
+    const earInnerGlow = new THREE.Mesh(
+      new THREE.ConeGeometry(0.032, 0.095, 4),
+      opticalGlowMat
     );
-    cheekMark.position.set(side * 0.095, 0.118, 0.158);
-    cheekMark.rotation.y = side * 0.48;
-    headPivot.add(cheekMark);
+    earInnerGlow.position.set(side * 0.125, 0.19, 0.126);
+    earInnerGlow.rotation.z = side * -0.26;
+    earInnerGlow.rotation.x = 0.18;
+    earInnerGlow.rotation.y = Math.PI / 4;
+    earInnerGlow.scale.set(0.85, 1.0, 0.3);
+    maskGroup.add(earInnerGlow);
   });
 
-  // Eye Tracking Pivot (Tier 1 Fastest Smoothing)
+  // Traditional Kitsune Forehead Diamond Crest & Cheek Shrine Markings
+  const foreheadCrest = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.022, 0),
+    opticalGlowMat
+  );
+  foreheadCrest.scale.set(0.85, 1.35, 0.25);
+  foreheadCrest.position.set(0, 0.095, 0.188);
+  maskGroup.add(foreheadCrest);
+
+  [-1, 1].forEach((side) => {
+    // Upper Cheek Shrine Slash
+    const slash1 = new THREE.Mesh(
+      new RoundedBoxGeometry(0.055, 0.009, 0.008, 2, 0.003),
+      obsidianArmorMat
+    );
+    slash1.position.set(side * 0.118, -0.022, 0.162);
+    slash1.rotation.y = side * 0.55;
+    slash1.rotation.z = side * 0.28;
+    maskGroup.add(slash1);
+
+    // Lower Cheek Whisker Mark
+    const slash2 = new THREE.Mesh(
+      new RoundedBoxGeometry(0.044, 0.007, 0.008, 2, 0.002),
+      obsidianArmorMat
+    );
+    slash2.position.set(side * 0.112, -0.048, 0.165);
+    slash2.rotation.y = side * 0.52;
+    slash2.rotation.z = side * 0.16;
+    maskGroup.add(slash2);
+  });
+
+  // =========================================================================
+  // Glowing Kitsune Mask Eye Slits (Track Pointer, Blink, Widen & Sleep!)
+  // =========================================================================
   const eyeTrackingPivot = new THREE.Group();
-  eyeTrackingPivot.position.set(0, 0.165, 0.172);
-  headPivot.add(eyeTrackingPivot);
+  eyeTrackingPivot.position.set(0, 0.015, 0.186);
+  maskGroup.add(eyeTrackingPivot);
 
   const eyes = [];
-  function buildAnimeEye(side) {
-    const eyeGroup = new THREE.Group();
-    eyeGroup.position.set(side * 0.068, 0, 0);
-    eyeGroup.rotation.y = side * 0.24;
-    eyeTrackingPivot.add(eyeGroup);
+  [-1, 1].forEach((side) => {
+    const eyeSocketGroup = new THREE.Group();
+    eyeSocketGroup.position.set(side * 0.072, 0, 0);
+    eyeSocketGroup.rotation.y = side * 0.34;
+    eyeSocketGroup.rotation.z = side * 0.24; // Sharp Kitsune upward tilt
+    eyeTrackingPivot.add(eyeSocketGroup);
 
-    // Dark Anime Eye Backing
-    const sclera = new THREE.Mesh(
-      new THREE.SphereGeometry(0.036, 20, 20),
+    // Dark recessed Kitsune eye frame
+    const socket = new THREE.Mesh(
+      new RoundedBoxGeometry(0.068, 0.028, 0.014, 3, 0.008),
       darkEyeMat
     );
-    sclera.scale.set(0.95, 1.32, 0.35);
-    eyeGroup.add(sclera);
+    eyeSocketGroup.add(socket);
 
-    // Luminous Glowing Iris
-    const iris = new THREE.Mesh(
-      new THREE.SphereGeometry(0.025, 18, 18),
+    // Luminous Glowing White Eye Slit
+    const slit = new THREE.Mesh(
+      new RoundedBoxGeometry(0.052, 0.014, 0.01, 3, 0.005),
       eyeIrisMat
     );
-    iris.scale.set(0.92, 1.24, 0.36);
-    iris.position.set(0, -0.004, 0.006);
-    eyeGroup.add(iris);
+    slit.position.z = 0.005;
+    eyeSocketGroup.add(slit);
 
-    // Inner Pupil
-    const pupil = new THREE.Mesh(
-      new THREE.SphereGeometry(0.013, 14, 14),
-      darkEyeMat
-    );
-    pupil.scale.set(0.9, 1.18, 0.4);
-    pupil.position.set(0, -0.004, 0.011);
-    eyeGroup.add(pupil);
-
-    // Dual Anime Sparkle Catchlights
-    const catchMain = new THREE.Mesh(
-      new THREE.SphereGeometry(0.0075, 10, 10),
-      new THREE.MeshBasicMaterial({ color: 0xffffff })
-    );
-    catchMain.position.set(-0.009, 0.015, 0.015);
-    eyeGroup.add(catchMain);
-
-    const catchMini = new THREE.Mesh(
-      new THREE.SphereGeometry(0.004, 8, 8),
-      new THREE.MeshBasicMaterial({ color: 0xffffff })
-    );
-    catchMini.position.set(0.010, -0.013, 0.015);
-    eyeGroup.add(catchMini);
-
-    // Crisp Upper Eyelash Arch
-    const lash = new THREE.Mesh(
-      new THREE.TorusGeometry(0.038, 0.0045, 8, 20, Math.PI * 0.88),
-      hairMat
-    );
-    lash.rotation.z = Math.PI * 0.06;
-    lash.scale.set(1.0, 1.25, 0.6);
-    lash.position.set(0, 0.004, 0.006);
-    eyeGroup.add(lash);
-
-    eyes.push({ eyeGroup });
-  }
-
-  buildAnimeEye(-1);
-  buildAnimeEye(1);
+    eyes.push({ eyeGroup: eyeSocketGroup });
+  });
 
   // =========================================================================
-  // Cleanly Positioned Cyber-Anime Hair (Zero Face Occlusion!)
+  // Sculpted Cyber-Anime Hair Behind & Around the Mask
   // =========================================================================
-  // Top Crown Cap (strictly upper hemisphere)
   const hairCrown = registerHit(new THREE.Mesh(
-    new THREE.SphereGeometry(0.214, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.46),
+    new THREE.SphereGeometry(0.212, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.45),
     hairMat
   ));
-  hairCrown.scale.set(0.96, 1.03, 0.94);
-  hairCrown.position.set(0, 0.195, -0.008);
+  hairCrown.scale.set(0.96, 1.02, 0.94);
+  hairCrown.position.set(0, 0.195, -0.012);
   headPivot.add(hairCrown);
 
-  // Wrap-Around Back & Side Hair Shell (phi strictly behind the +Z face!)
   const backHair = new THREE.Mesh(
-    new THREE.SphereGeometry(0.218, 32, 24, Math.PI * 0.92, Math.PI * 1.16, Math.PI * 0.18, Math.PI * 0.68),
+    new THREE.SphereGeometry(0.216, 32, 24, Math.PI * 0.88, Math.PI * 1.24, Math.PI * 0.18, Math.PI * 0.68),
     hairMat
   );
   backHair.scale.set(0.98, 1.04, 0.96);
-  backHair.position.set(0, 0.18, -0.012);
+  backHair.position.set(0, 0.18, -0.015);
   headPivot.add(backHair);
 
-  // Swept Forehead Bangs (Strictly above y = 0.22 so eyes stay 100% clear)
-  const bangConfigs = [
-    { x: -0.10, y: 0.285, z: 0.145, rz: 0.32, len: 0.11 },
-    { x: -0.045, y: 0.295, z: 0.165, rz: 0.14, len: 0.10 },
-    { x: 0.0, y: 0.298, z: 0.172, rz: 0.0, len: 0.095 },
-    { x: 0.045, y: 0.295, z: 0.165, rz: -0.14, len: 0.10 },
-    { x: 0.10, y: 0.285, z: 0.145, rz: -0.32, len: 0.11 }
-  ];
-  bangConfigs.forEach((b) => {
-    const strand = new THREE.Mesh(
-      new THREE.ConeGeometry(0.036, b.len, 12),
-      hairMat
-    );
-    strand.position.set(b.x, b.y, b.z);
-    strand.rotation.x = Math.PI - 0.38;
-    strand.rotation.z = b.rz;
-    strand.scale.set(1.0, 1.0, 0.42);
-    headPivot.add(strand);
-  });
-
-  // Side Cheek Framing Locks ("Hime" side strands)
+  // Side Cheek Framing Locks
   [-1, 1].forEach((side) => {
     const cheekLock = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.028, 0.20, 8, 12),
+      new THREE.CapsuleGeometry(0.028, 0.22, 8, 12),
       hairMat
     );
-    cheekLock.position.set(side * 0.188, 0.11, 0.055);
+    cheekLock.position.set(side * 0.192, 0.095, 0.03);
     cheekLock.rotation.z = side * 0.12;
-    cheekLock.rotation.x = -0.08;
     headPivot.add(cheekLock);
   });
 
-  // Sleek Cyber Headset Band & Glowing Cat-Ear Telemetry Fins
+  // Sleek Mask Ribbon / Headband
   const headsetBand = new THREE.Mesh(
-    new THREE.TorusGeometry(0.218, 0.011, 10, 36, Math.PI),
-    silverTrimMat
+    new THREE.TorusGeometry(0.21, 0.01, 10, 36),
+    obsidianArmorMat
   );
-  headsetBand.position.set(0, 0.195, 0.0);
+  headsetBand.rotation.x = Math.PI / 2;
+  headsetBand.position.set(0, 0.205, 0);
   headPivot.add(headsetBand);
 
-  [-1, 1].forEach((side) => {
-    const earPod = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.048, 0.048, 0.036, 20),
-      obsidianArmorMat
-    );
-    earPod.rotation.z = Math.PI / 2;
-    earPod.position.set(side * 0.214, 0.185, 0.0);
-    headPivot.add(earPod);
-
-    const earGlow = new THREE.Mesh(
-      new THREE.TorusGeometry(0.03, 0.0045, 8, 20),
-      opticalGlowMat
-    );
-    earGlow.rotation.y = Math.PI / 2;
-    earGlow.position.set(side * 0.233, 0.185, 0.0);
-    headPivot.add(earGlow);
-
-    // Rounded Cyber Cat-Ear Crest
-    const earOuter = new THREE.Mesh(
-      new RoundedBoxGeometry(0.068, 0.095, 0.035, 3, 0.015),
-      obsidianArmorMat
-    );
-    earOuter.position.set(side * 0.14, 0.405, 0.01);
-    earOuter.rotation.z = side * -0.32;
-    headPivot.add(earOuter);
-
-    const earInner = new THREE.Mesh(
-      new RoundedBoxGeometry(0.03, 0.055, 0.012, 2, 0.005),
-      opticalGlowMat
-    );
-    earInner.position.set(side * 0.14, 0.40, 0.026);
-    earInner.rotation.z = side * -0.32;
-    headPivot.add(earInner);
-  });
-
-  // Graceful Flowing Twin-Tails
+  // Flowing Twin-Tails
   const twinTails = [];
   [-1, 1].forEach((side) => {
     const tailPivot = new THREE.Group();
-    tailPivot.position.set(side * 0.21, 0.26, -0.075);
+    tailPivot.position.set(side * 0.205, 0.255, -0.075);
     headPivot.add(tailPivot);
 
     const hairTie = new THREE.Mesh(
@@ -502,7 +479,6 @@ export function createAnimeConcierge() {
     hairTie.rotation.y = side * 0.5;
     tailPivot.add(hairTie);
 
-    // Note: positive rotation.z on +X side swings tail outward to +X!
     const upperTail = registerHit(new THREE.Mesh(
       new THREE.CapsuleGeometry(0.042, 0.28, 10, 16),
       hairMat
@@ -603,7 +579,6 @@ export function createAnimeConcierge() {
   }
 
   function update(dt, elapsed, pointerNdc, pointerIdleSeconds, tiltOffset) {
-    // 1. Entrance Emergence
     if (state.entranceActive) {
       state.entranceProgress = Math.min(1, state.entranceProgress + dt * 0.75);
       const e = smoothstep(0, 1, state.entranceProgress);
@@ -612,14 +587,12 @@ export function createAnimeConcierge() {
       if (state.entranceProgress >= 1) state.entranceActive = false;
     }
 
-    // 2. Sleep & Hover Blends
     state.sleepBlend = damp(state.sleepBlend, state.asleep ? 1 : 0, 4.5, dt);
     state.hoverBlend = damp(state.hoverBlend, state.hovered ? 1 : 0, 8.0, dt);
 
-    opticalGlowMat.emissiveIntensity = THREE.MathUtils.lerp(1.75, 0.35, state.sleepBlend) + state.hoverBlend * 0.65;
-    eyeIrisMat.emissiveIntensity = THREE.MathUtils.lerp(1.6, 0.4, state.sleepBlend) + state.hoverBlend * 0.55;
+    opticalGlowMat.emissiveIntensity = THREE.MathUtils.lerp(1.85, 0.35, state.sleepBlend) + state.hoverBlend * 0.7;
+    eyeIrisMat.emissiveIntensity = THREE.MathUtils.lerp(2.0, 0.4, state.sleepBlend) + state.hoverBlend * 0.8;
 
-    // 3. Pointer + Idle Glances + Device Tilt
     let targetX = pointerNdc.x + (tiltOffset?.x || 0) * 0.35;
     let targetY = pointerNdc.y + (tiltOffset?.y || 0) * 0.25;
 
@@ -648,8 +621,8 @@ export function createAnimeConcierge() {
     state.bodyLean.x = damp(state.bodyLean.x, targetX, 3.5, dt);
     state.bodyLean.y = damp(state.bodyLean.y, targetY, 3.5, dt);
 
-    eyeTrackingPivot.position.x = THREE.MathUtils.clamp(state.eyeLook.x * 0.018, -0.02, 0.02);
-    eyeTrackingPivot.position.y = 0.165 + THREE.MathUtils.clamp(state.eyeLook.y * 0.012, -0.014, 0.014);
+    eyeTrackingPivot.position.x = THREE.MathUtils.clamp(state.eyeLook.x * 0.012, -0.014, 0.014);
+    eyeTrackingPivot.position.y = 0.015 + THREE.MathUtils.clamp(state.eyeLook.y * 0.008, -0.01, 0.01);
 
     let nodPitch = 0;
     if (state.nodTimer >= 0) {
@@ -663,11 +636,10 @@ export function createAnimeConcierge() {
     }
 
     const buttonTiltZ = state.buttonTilt ? 0.14 : 0;
-    headPivot.rotation.y = THREE.MathUtils.clamp(state.headLook.x * 0.42, -0.52, 0.52);
-    headPivot.rotation.x = THREE.MathUtils.clamp(-state.headLook.y * 0.24, -0.3, 0.3) + nodPitch;
+    headPivot.rotation.y = THREE.MathUtils.clamp(state.headLook.x * 0.44, -0.54, 0.54);
+    headPivot.rotation.x = THREE.MathUtils.clamp(-state.headLook.y * 0.26, -0.32, 0.32) + nodPitch;
     headPivot.rotation.z = damp(headPivot.rotation.z, buttonTiltZ - state.headLook.x * 0.08, 7.0, dt);
 
-    // 4. Organic Floating, Breathing & Twin-Tail Sway
     const floatSpeed = state.asleep ? 0.9 : 1.75;
     const floatY = Math.sin(elapsed * floatSpeed) * 0.042;
     const breath = 1 + Math.sin(elapsed * 2.1) * 0.018;
@@ -686,12 +658,12 @@ export function createAnimeConcierge() {
     haloPivot.rotation.z += dt * (state.asleep ? 0.12 : 0.45);
     haloPivot.position.y = 1.56 + Math.sin(elapsed * 2.2) * 0.025;
 
-    // 5. Clean Blinking & Standby Sleep (Smooth Eye Scale Y—Zero Box Clipping!)
+    // Blinking & Standby Sleep on Kitsune Eye Slits
     state.blinkTimer -= dt;
     if (state.blinkTimer <= 0 && !state.isBlinking) {
       state.isBlinking = true;
       state.blinkPhase = 0;
-      state.blinkTimer = 2.6 + Math.random() * 3.4;
+      state.blinkTimer = 2.8 + Math.random() * 3.5;
     }
 
     let blinkAmount = 0;
@@ -704,14 +676,14 @@ export function createAnimeConcierge() {
       }
     }
 
-    const closeFactor = Math.max(blinkAmount, state.sleepBlend * 0.65);
+    const closeFactor = Math.max(blinkAmount, state.sleepBlend * 0.72);
     eyes.forEach(({ eyeGroup }) => {
-      const widen = 1 + state.hoverBlend * 0.14;
-      const openScaleY = THREE.MathUtils.lerp(1.0, 0.12, closeFactor) * widen;
+      const widen = 1 + state.hoverBlend * 0.22;
+      const openScaleY = THREE.MathUtils.lerp(1.0, 0.15, closeFactor) * widen;
       eyeGroup.scale.set(widen, openScaleY, 1);
     });
 
-    // 6. Click Wave + Buoyant Hop (Outward, Upward & Forward!)
+    // Click Wave + Buoyant Hop
     let hopY = 0;
     if (state.waveTimer >= 0) {
       state.waveTimer += dt;
@@ -721,9 +693,7 @@ export function createAnimeConcierge() {
         const raise = p < 0.25 ? smoothstep(0, 0.25, p) : p > 0.75 ? 1 - smoothstep(0.75, 1, p) : 1;
         const waveOsc = Math.sin(p * Math.PI * 5) * 0.38 * raise;
 
-        // +Z rotation on +X arm lifts arm cleanly OUTWARD & UP!
         rightArm.shoulderPivot.rotation.z = THREE.MathUtils.lerp(0.22, 2.35, raise) + waveOsc * 0.22;
-        // Negative X rotation angles arm slightly FORWARD toward viewer!
         rightArm.shoulderPivot.rotation.x = THREE.MathUtils.lerp(0, -0.35, raise);
         rightArm.elbowPivot.rotation.x = -0.45 * raise;
         rightArm.elbowPivot.rotation.z = waveOsc;
@@ -743,7 +713,7 @@ export function createAnimeConcierge() {
       leftArm.shoulderPivot.rotation.z = damp(leftArm.shoulderPivot.rotation.z, -0.22 - Math.sin(elapsed * 1.4) * 0.03, 6, dt);
     }
 
-    // 7. Double-Click 360° Spin + Chest Reactor Flare
+    // Double-Click 360° Spin + Chest Reactor Flare
     if (state.spinTimer >= 0) {
       state.spinTimer += dt;
       const sDur = 1.05;

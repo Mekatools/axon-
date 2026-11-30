@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXON — Governance, Independence &amp; Zero-Tracking Policy</title>
+  <meta name="description" content="AXON Independence Declaration, Vault Platform Rules, and Zero-Tracking Privacy Policy." />
+  <meta name="theme-color" content="#050505" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23ffffff' stroke-width='3.5'/%3E%3Cpolygon points='32,18 46,32 32,46 18,32' fill='none' stroke='%23ffffff' stroke-width='2' opacity='0.6'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <svg class="film-grain" aria-hidden="true" width="100%" height="100%">
+    <filter id="axon-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#axon-noise)" />
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="Return to AXON Home">
+        <svg class="axon-logo-svg" width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="32,6 58,32 32,58 6,32" stroke="#FFFFFF" stroke-width="3.2" />
+          <polygon points="32,16 48,32 32,48 16,32" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.55" />
+          <line x1="6" y1="32" x2="16" y2="32" stroke="#FFFFFF" stroke-width="2" />
+          <line x1="48" y1="32" x2="58" y2="32" stroke="#FFFFFF" stroke-width="2" />
+          <circle cx="32" cy="32" r="4.2" fill="#FFFFFF" />
+        </svg>
+        <span class="brand-name">AXON</span>
+        <span class="badge-mono">POLICY // V1</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#hero" class="nav-link">Concierge</a>
+        <a href="index.html#telemetry" class="nav-link">Telemetry</a>
+        <a href="index.html#vault" class="nav-link">Car Vault</a>
+        <a href="policy.html" class="nav-link">Policy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-primary">← Return to Garage</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vault-section" style="padding-top: 4rem;">
+    <div class="container" style="max-width: 880px;">
+      <div style="margin-bottom: 2.5rem;">
+        <span class="badge-mono">GOVERNANCE &amp; COMPLIANCE</span>
+        <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem);">
+          Terms, Independence &amp; Privacy Policy
+        </h1>
+        <p class="section-lead">
+          Transparent engineering standards governing the AXON 3D Car Vault, procedural WebGL inspection stage, and automated directory curation.
+        </p>
+      </div>
+
+      <div style="display: grid; gap: 1.5rem;">
+        <article class="telemetry-card">
+          <span class="telemetry-label">01 // STRICT INDEPENDENCE DECLARATION</span>
+          <h2 class="car-title" style="margin-top: 0.25rem;">Independent Showcase Architecture</h2>
+          <p class="car-summary">
+            AXON is an independent, non-commercial 3D WebGL engineering showcase and automotive specification archive. All vehicle names, chassis designations, and manufacturer labels listed in <code>data/cars.json</code> remain the trademarks of their respective owners and are used strictly for technical telemetry reference and procedural 3D geometric study. AXON is not affiliated with, endorsed by, or sponsored by any automotive manufacturer.
+          </p>
+        </article>
+
+        <article class="telemetry-card">
+          <span class="telemetry-label">02 // ZERO-TRACKING PRIVACY POLICY</span>
+          <h2 class="car-title" style="margin-top: 0.25rem;">Zero Telemetry Surveillance</h2>
+          <p class="car-summary">
+            AXON operates with a strict zero-tracking guarantee: no third-party analytics scripts, no advertising pixels, no fingerprinting, and no server-side behavioral logs.
+          </p>
+          <p class="car-summary" style="margin-top: 0.4rem;">
+            The only browser storage used is a single local flag (<code>axon_garage_tour_seen_v1</code> inside <code>localStorage</code>) solely to remember whether you dismissed the first-visit Guided Tour card. Platform detection (Windows, macOS, Linux) happens 100% locally in memory and never leaves your device.
+          </p>
+        </article>
+
+        <article class="telemetry-card">
+          <span class="telemetry-label">03 // DIRECTORY &amp; GITOPS CURATION RULES</span>
+          <h2 class="car-title" style="margin-top: 0.25rem;">Tracker-Free Gatekeeping</h2>
+          <p class="car-summary">
+            Any external automotive telemetry repositories, tools, or companion artifacts indexed through AXON's automated weekly GitOps pipeline are audited against open-source license availability and scanned to reject known telemetry/ad-SDK trackers prior to human review in our private Admin Control Portal.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">AXON</span>
+        <span class="footer-note">Zero-Build 3D Monochrome Car Garage &amp; Procedural WebGL Showcase.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Back to 3D Garage</a>
+        <a href="index.html#vault">Car Vault</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
